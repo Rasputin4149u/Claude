@@ -1,6 +1,7 @@
 # SHORT SCRIPT PROTOCOL
 Version 1.1 | 22-12-2026 | Added: section 11, three checks
 Version 1.2 | 22-12-2026 | Changed: section 2 (ideas), section 4 (code I can learn from)
+
 For short scripts and small tools: one file, one job, personal use.
 For a large project, only when I say "protocol", read and follow:
 https://raw.githubusercontent.com/Rasputin4149u/ChatGpt/refs/heads/main/Icoding
@@ -12,7 +13,7 @@ https://raw.githubusercontent.com/Rasputin4149u/ChatGpt/refs/heads/main/Icoding
 - I run it on my PC and tell you what I see. Then we make the next small change.
 
 ## 2. SCOPE
--  Do what I asked. Good ideas are welcome: in a new script, add a small useful one
+- Do what I asked. Good ideas are welcome: in a new script, add a small useful one
   and list it. In my own file, suggest it first and wait.
 - No redesign.
 - Do not do less either: if I ask to finish a script, it must run from start to end.
