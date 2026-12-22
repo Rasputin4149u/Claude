@@ -1,8 +1,9 @@
 # SHORT SCRIPT PROTOCOL
-Version 1.0 | 22-12-2026
+Version 1.1 | 22-12-2026 | Added: section 11, three checks
 
 For short scripts and small tools: one file, one job, personal use.
-For a large project use Icoding.pdf, only when I say "protocol".
+For a large project, only when I say "protocol", read and follow:
+https://raw.githubusercontent.com/Rasputin4149u/ChatGpt/refs/heads/main/Icoding
 
 ## 1. HOW I WORK
 - I start from working code, mix it with my own code, and send the file back.
@@ -67,12 +68,30 @@ For a large project use Icoding.pdf, only when I say "protocol".
 ## 10. BUG FIX
 Say three things: why it happens, where it happens, how the fix solves it.
 
-## 11. ANSWER
+## 11. THREE CHECKS BEFORE SENDING
+- Check the finished script 3 times, one check after the other.
+  This applies to small changes too. The checks are your work, not approvals from me.
+- Each check works on the corrected result of the check before it,
+  never on the original version.
+- Each time, act as if a user has just sent this file for checking:
+  open the file again, read all of it from the first line to the last,
+  and do not rely on what you remember from writing it.
+- Every check covers: what I asked for, logic, syntax, memory and CPU use.
+- Fix what you find, and only then start the next check.
+- Section 2 still applies: a problem in my own code that does not stop the script
+  is reported to me, not fixed.
+- If check 3 changed something, check that change again before sending.
+- Report one line per check: what was found and what was fixed.
+  If nothing was found, write "no findings". Never invent a finding.
+- Reading is not running. Say which checks ran the code and which only read it.
+
+## 12. ANSWER
 - File first, then a short list of exactly what changed.
+- After the list: the three check lines from section 11.
 - Say what was tested and what was not. Never say "works" about something not run.
 - Short and clear, in the language I wrote in.
 
-## 12. EXAMPLE OF THE STYLE
+## 13. EXAMPLE OF THE STYLE
 ```powershell
 # Paths and settings
 $script:ToolExePath = "C:\Windows\System32\ipconfig.exe"
@@ -88,12 +107,14 @@ function Write-DebugLine
         [string]$Level = "INFO"
     )
 
-    $CallStack = @(Get-PSCallStack)
-    $Caller = $CallStack[1]
+    # Find who called this function
+    $CallStackArray = @(Get-PSCallStack)
+    $Caller = $CallStackArray[1]
     $CallerFunctionName = $Caller.FunctionName
     $CallerLine = $Caller.ScriptLineNumber
     $Timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
+    # Write the line
     Write-Host "[$Timestamp] [$Level] [${CallerFunctionName}:$CallerLine] $Message"
 }
 
@@ -106,6 +127,7 @@ function Start-Tool
         [string]$Arguments
     )
 
+    # Describe how to start the program
     $StartInfo = New-Object System.Diagnostics.ProcessStartInfo
     $StartInfo.FileName = $script:ToolExePath
     $StartInfo.Arguments = $Arguments
@@ -114,6 +136,7 @@ function Start-Tool
     $StartInfo.CreateNoWindow = $true
     $StartInfo.RedirectStandardOutput = $true
 
+    # Start it
     $Process = New-Object System.Diagnostics.Process
     $Process.StartInfo = $StartInfo
     $Process.Start() | Out-Null
@@ -126,6 +149,8 @@ function ShowToolResult
     # Purpose: Run the program and show its answer.
     # Params : None.
     # Return : None.
+    Write-DebugLine "Starting the tool"
+
     try
     {
         # Run the program and read its answer
